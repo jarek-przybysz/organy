@@ -1,0 +1,72 @@
+================================================================
+BARDZO OSTRY DYŻUR (Organ ATTACK!) — JAK URUCHOMIĆ I UDOSTĘPNIĆ
+================================================================
+
+Gra działa na Windowsie, macOS oraz Linuksie (wymaga wyłącznie Pythona 3).
+Wszystkie grafiki kart znajdują się w folderze: static/cards/
+
+
+----------------------------------------------------------------
+1. GRA LOKALNA ORAZ ZE ZNAJOMYMI W TEJ SAMEJ SIECI WI-FI (LAN)
+----------------------------------------------------------------
+Na Windowsie:
+  Kliknij dwukrotnie plik:  start_local.bat
+  (albo w PowerShell / CMD wpisz:  py server.py )
+
+Na Macu / Linuksie:
+  W Terminalu wpisz:        python3 server.py
+
+(Opcjonalnie na innym porcie, np. 9000:  py server.py 9000 )
+
+Po uruchomieniu wyświetlą się dwa adresy:
+  - Dla Ciebie (ten komputer):  http://localhost:8000
+  - Dla znajomych na tym samym Wi-Fi: http://192.168.x.x:8000
+
+Jak zagrać:
+  1. Otwórz w przeglądarce http://localhost:8000
+  2. Wpisz nick i utwórz pokój (Gra Normalna lub Gra Zaawansowana).
+  3. W poczekalni zobaczysz gotowy link LAN (http://192.168.x.x:8000/r/KOD).
+  4. Kliknij "Kopiuj" i wyślij znajomym (np. na Messengerze/WhatsAppie).
+     Znajomi muszą być podłączeni do tej samej sieci Wi-Fi.
+
+Zatrzymanie serwera: naciśnij Ctrl + C w oknie terminala.
+
+
+----------------------------------------------------------------
+2. GRA PRZEZ INTERNET (WWW — ZNAJOMI SPOZA TWOJEGO WI-FI)
+----------------------------------------------------------------
+Na Windowsie:
+  Kliknij dwukrotnie plik:  share_online.bat
+
+Na Macu / Linuksie:
+  Uruchom w Terminalu:      ./share_online.sh
+
+Co zrobi skrypt:
+  1. Sam uruchomi serwer gry na porcie 8000 (jeśli jeszcze nie działa).
+  2. Otworzy publiczny tunel HTTPS (automatycznie użyje cloudflared,
+     ngrok lub wbudowanego klienta ssh + localhost.run — bez zakładania konta).
+  3. W oknie pojawi się publiczny adres internetowy, np.:
+     https://xxxxxx.lhr.life
+
+Jak zagrać ze znajomymi przez Internet:
+  1. Otwórz wyświetlony link https://... w swojej przeglądarce.
+  2. Wpisz nick i utwórz pokój (Normalny albo Zaawansowany).
+  3. W poczekalni kliknij "Kopiuj" przy linku do pokoju (https://.../r/KOD)
+     i wyślij go znajomym — mogą dołączyć z telefonu lub komputera z dowolnego miejsca.
+  4. Nie zamykaj okna terminala w trakcie gry!
+
+
+----------------------------------------------------------------
+3. ROZWIĄZYWANIE PROBLEMÓW
+----------------------------------------------------------------
+- Port zajęty ("Address already in use"):
+  Uruchom na innym porcie, np.:
+      py server.py 8080          (Windows)
+      python3 server.py 8080     (macOS)
+
+- Znajomi w sieci Wi-Fi nie mogą się połączyć:
+  Sprawdź w Zaporze systemu Windows (Windows Defender Firewall) lub macOS,
+  czy Python ma zezwolenie na połączenia przychodzące w sieci prywatnej.
+
+- Ponowne wygenerowanie grafik kart z pliku WorkshopUpload:
+      py extract_cards.py
