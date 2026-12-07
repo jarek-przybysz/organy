@@ -58,8 +58,10 @@ function loadSession(room) { try { return JSON.parse(localStorage.getItem("oa_se
 function shareLink(base) { return (base || location.origin) + "/r/" + session.room; }
 function secondsLeft(deadline) { return Math.max(0, Math.ceil(deadline - (Date.now() / 1000 + clockOffset))); }
 
+const NGROK_HDR = { "ngrok-skip-browser-warning": "1" };
+
 async function api(path, body) {
-  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json", ...NGROK_HDR }, body: JSON.stringify(body) });
   const j = await r.json().catch(() => ({ error: "Błąd serwera" }));
   if (!r.ok) throw new Error(j.error || "Żądanie nie powiodło się");
   return j;
@@ -79,7 +81,7 @@ async function poll() {
   while (session) {
     try {
       const q = new URLSearchParams({ room: session.room, pid: session.pid, token: session.token, since });
-      const r = await fetch("/api/state?" + q);
+      const r = await fetch("/api/state?" + q, { headers: NGROK_HDR });
       const j = await r.json();
       if (!r.ok) {
         toast(j.error, true);
@@ -933,7 +935,7 @@ function closeModal() { document.getElementById("modal").classList.add("hidden")
 async function ensureCatalog() {
   if (catalogCache) return catalogCache;
   try {
-    catalogCache = await (await fetch("/api/catalog")).json();
+    catalogCache = await (await fetch("/api/catalog", { headers: NGROK_HDR })).json();
   } catch { }
   return catalogCache;
 }
@@ -1008,7 +1010,7 @@ async function showRules(tab = "rules") {
 
 // ------------------------------------------------------------------ start
 (async function boot() {
-  try { info = await (await fetch("/api/info")).json(); } catch { }
+  try { info = await (await fetch("/api/info", { headers: NGROK_HDR })).json(); } catch { }
   const room = roomFromUrl() || "";
   const saved = room && loadSession(room);
   if (saved) { session = saved; poll(); return; }
